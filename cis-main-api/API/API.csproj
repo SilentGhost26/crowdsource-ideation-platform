@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup> 
+		<PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+		<PackageReference Include="Docker.DotNet" Version="3.125.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.OpenApi" Version="1.6.22" />
+		<PackageReference Include="MongoDB.Driver" Version="3.8.0" />
+		<PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.1" />
+		<PackageReference Include="MySqlConnector" Version="2.5.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Application/mappers/" />
+		<Folder Include="Domain/Entities/" />
+		<Folder Include="Domain/Repository/" />
+		<Folder Include="Infraestructure/DbContext/" />
+		<Folder Include="Infraestructure/ExternalApis/" />
+		<Folder Include="Infraestructure/RepositoryImpl/" />
+		<Folder Include="Infrastructure/Persistence/MySQL/" />
+		<Folder Include="Presentation/Exceptions/" />
+	</ItemGroup>
+
+</Project>

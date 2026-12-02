@@ -1,0 +1,48 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - setup
+  - build
+  - test
+  - package
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  #dependencias locales = más rápido
+
+cache:
+  paths:
+    - .m2/repository
+
+setup-job:
+  stage: setup
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn dependency:resolve
+    #- mvn clean install -DskipTests
+
+build-job:
+  stage: build
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn clean compile
+
+test-job:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn test -Dspring.profiles.active=h2 -Dtest='!*MongoDB*,!*Mongo*UserDocument*,!*UserDocument*'
+  variables:
+    SPRING_PROFILES_ACTIVE: h2
+
+package-job:
+  stage: package
+  image: maven:3.9.6-eclipse-temurin-21
+  script:
+    - mvn package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
